@@ -19,9 +19,15 @@
     <!-- Quarkus & Tooling Versions -->
     <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
     <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
-    <quarkus.platform.version>3.21.0</quarkus.platform.version>
+    <quarkus.platform.version>3.40.1</quarkus.platform.version>
+
+    <!-- Non-BOM Third-Party Dependencies -->
     <archunit.version>1.4.0</archunit.version>
+    <versions-maven-plugin.version>2.23.0</versions-maven-plugin.version>
+    
+    <!-- Maven Build & Test Plugins -->    
     <surefire-plugin.version>3.5.2</surefire-plugin.version>
+    <compiler-plugin.version>3.14.0</compiler-plugin.version>
   </properties>
 
   <dependencyManagement>
@@ -64,7 +70,7 @@
     <!-- Testing: JUnit 5 + RestAssured + ArchUnit (Mechanical BCE Cage) -->
     <dependency>
       <groupId>io.quarkus</groupId>
-      <artifactId>quarkus-junit5</artifactId>
+      <artifactId>quarkus-junit</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -100,7 +106,7 @@
 
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.14.0</version>
+        <version>${compiler-plugin.version}</version>
         <configuration>
           <release>${maven.compiler.release}</release>
           <parameters>${maven.compiler.parameters}</parameters>
@@ -111,12 +117,22 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <version>${surefire-plugin.version}</version>
         <configuration>
-          <!-- Enable Java 25 Compact Object Headers (JEP 519) & Quarkus Logging -->
-          <argLine>-XX:+UseCompactObjectHeaders</argLine>
+          <!-- Enable Java 25 Compact Object Headers (JEP 519) & module access for thread resets -->
+          <argLine>-XX:+UseCompactObjectHeaders --add-opens=java.base/java.lang.invoke=ALL-UNNAMED @{argLine}</argLine>          
           <systemPropertyVariables>
             <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>
             <maven.home>${maven.home}</maven.home>
           </systemPropertyVariables>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>versions-maven-plugin</artifactId>
+        <version>${versions-maven-plugin.version}</version>
+        <configuration>
+          <!-- Prevent jumping into major version betas -->
+          <allowMajorUpdates>false</allowMajorUpdates>
         </configuration>
       </plugin>
     </plugins>
