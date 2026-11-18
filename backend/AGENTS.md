@@ -1,11 +1,11 @@
 # Java backend application
 
-Generic, composable Java 25 code conventions that apply across all Java contexts (single-file scripts, CLI apps, MicroProfile/Jakarta EE servers, libraries). Technology-neutral within the Java world; meant to be composed with context-specific skills (e.g. `java-cli-script`, `java-cli-app`, `microprofile-server`, `bce`). Use when writing, generating, or reviewing Java code anywhere the composed skill does not already specify style. Triggers on "Java conventions", "Java style", "Java code style", "modern Java", "Java 25", "idiomatic Java", or any request to write or review Java code where context-specific skills do not already cover style.
+Generic, composable Java 25 code conventions that apply across all Java contexts (single-file scripts, CLI apps, MicroProfile/Jakarta EE servers, libraries). Technology-neutral within the Java world; meant to be composed with context-specific skills (`microprofile-server`, `bce`). Use when writing, generating, or reviewing Java code anywhere the composed skill does not already specify style. Triggers on "Java conventions", "Java style", "Java code style", "modern Java", "Java 25", "idiomatic Java", or any request to write or review Java code where context-specific skills do not already cover style.
 
 ## Scope
 
 - Language-level rules for Java 25 only — syntax, style, naming, visibility, structure, methods, streams, exceptions, comments.
-- Architecture (BCE, layering, packaging) is **not** in this skill — see `bce`. Build, packaging, framework, and protocol rules are **not** in this skill — see `java-cli-script`, `java-cli-app`, `microprofile-server`, `zb`, etc.
+- Architecture (BCE, layering, packaging) is **not** in this skill — see `bce`. Build, packaging, framework, and protocol rules are **not** in this skill — see `microprofile-server`, `bce`, etc.
 - A composed skill specializes these rules (e.g. "use `IO.println` not `System.out.println`"); where it specifies a rule, the composed skill wins. Where it is silent, these rules apply.
 
 ## Java Version & Syntax
